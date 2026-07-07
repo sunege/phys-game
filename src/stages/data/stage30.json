@@ -1,0 +1,49 @@
+{
+  "id": 30,
+  "title": "落ちる",
+  "theme": "落ちる",
+  "learningGoal": "落体の性質を使う",
+  "objective": "ボールをゴールへ導こう",
+  "observationLevel": 3,
+  "lockedEditable": ["drag", "restitution", "electricField", "initialPosition", "magneticField", "springK", "mass", "friction", "gravity"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0.4 },
+  "camera": { "center": { "x": 7.6, "y": 10 }, "metersWide": 42 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": -2, "y": 20 },
+      "radius": 0.3,
+      "lockedEditable": ["initialPosition", "mass", "restitution", "charge"],
+      "restitution": 0,
+      "friction": 0.5
+    },
+    {
+      "id": "poly2",
+      "position": { "x": 9.5, "y": 30.5 },
+      "shape": [{ "x": 4.5, "y": -9.5 }, { "x": -4.5, "y": -9.5 }, { "x": -4.5, "y": 9.5 }, { "x": 4.5, "y": 9.5 }],
+      "radius": 10.512,
+      "mass": 1,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"],
+      "restitution": 0,
+      "friction": 1,
+      "hideAnnotations": true
+    },
+    {
+      "id": "poly",
+      "position": { "x": 9.5, "y": 14.5 },
+      "shape": [{ "x": -4.5, "y": 4.5 }, { "x": -4.5, "y": -4.5 }, { "x": 4.5, "y": -4.5 }, { "x": 4.5, "y": 4.5 }],
+      "radius": 6.364,
+      "mass": 1,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"],
+      "hideAnnotations": true
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 17.5, "y": -24.5 }, "half": { "x": 19.5625, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 12, "y": 0 }, "half": { "x": 0.5, "y": 0.5 }, "targetBalls": ["ball"] }
+  ],
+  "extraGoals": [],
+  "order": 6.333333333333333,
+  "requires": 28,
+  "reward": { "coins": 10 }
+}

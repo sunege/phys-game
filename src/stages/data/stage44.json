@@ -1,0 +1,30 @@
+{
+  "id": 44,
+  "title": "反発係数",
+  "theme": "反発係数",
+  "learningGoal": "反発係数計算誤差",
+  "objective": "デバッグ",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": false, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 5.3 }, "metersWide": 30 },
+  "balls": [
+    { "id": "ball2", "position": { "x": -12, "y": 5 }, "radius": 0.3, "restitution": 0.9, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball3", "position": { "x": -9, "y": 5 }, "radius": 0.3, "restitution": 0.8, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball4", "position": { "x": -6, "y": 5 }, "radius": 0.3, "restitution": 0.7000000000000001, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball5", "position": { "x": 0, "y": 5 }, "radius": 0.3, "restitution": 0.5, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball6", "position": { "x": -3, "y": 5 }, "radius": 0.3, "restitution": 0.6000000000000001, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball7", "position": { "x": 3, "y": 5 }, "radius": 0.3, "restitution": 0.4, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball8", "position": { "x": 6, "y": 5 }, "radius": 0.3, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball9", "position": { "x": 9, "y": 5 }, "radius": 0.3, "restitution": 0.2, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball10", "position": { "x": 12, "y": 5 }, "radius": 0.3, "restitution": 0.1, "velocity": { "x": 2, "y": 2 } },
+    { "id": "ball", "position": { "x": -15, "y": 5 }, "radius": 0.3, "velocity": { "x": 2, "y": 2 }, "restitution": 1 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": 8.25 }, "half": { "x": 20, "y": 0.25 } },
+    { "id": "wall", "type": "wall", "position": { "x": 0, "y": -5.25 }, "half": { "x": 20, "y": 0.25 } },
+    { "id": "slope", "type": "slope", "a": { "x": -20, "y": 8 }, "b": { "x": -20, "y": -5 } },
+    { "id": "slope2", "type": "slope", "a": { "x": 20, "y": 8 }, "b": { "x": 20, "y": -5 } }
+  ],
+  "order": 42
+}

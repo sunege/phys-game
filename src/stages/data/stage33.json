@@ -1,0 +1,37 @@
+{
+  "id": 33,
+  "title": "フックの法則",
+  "theme": "フックの法則",
+  "learningGoal": "バネの伸びに比例した力が発生",
+  "objective": "バネを調整して止めておく",
+  "observationLevel": 4,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 5.5200000000000005 }, "metersWide": 15 },
+  "balls": [{ "id": "ball", "position": { "x": 0, "y": 5 }, "radius": 0.3, "mass": 1 }],
+  "statics": [
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 0, "y": 9.5 },
+      "half": { "x": 8, "y": 9.5 },
+      "maxSpeed": 0.1,
+      "maxTime": 1.1,
+      "minTime": 1
+    }
+  ],
+  "extraGoals": [],
+  "order": 6.911465477823502,
+  "requires": 51,
+  "springs": [
+    {
+      "id": "spring",
+      "type": "spring",
+      "a": { "anchor": { "x": 0, "y": 7 } },
+      "b": { "body": "ball" },
+      "k": 4,
+      "restLength": 2,
+      "damping": 0
+    }
+  ]
+}

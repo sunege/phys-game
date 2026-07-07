@@ -1,0 +1,20 @@
+{
+  "id": 15,
+  "title": "浮力",
+  "theme": "浮力・アルキメデスの原理",
+  "learningGoal": "流体の中では浮力（アルキメデスの原理）がはたらく。浮力 F=ρ·V·g（V=排除した体積=(4/3)πr³）は物体の重さによらないので、重さが浮力より小さければ浮き、大きければ沈む（軽い物体ほど浮きやすい）。水面では沈んだ分の体積だけ浮力を受けるので、浮いた物体は水面で静かに釣り合う。流体中の抵抗が終端速度（浮上・沈降の速さ）を決める",
+  "objective": "質量だけを調整して、流体に沈んだおもりを浮かせ、水面のゴールへ届かせる",
+  "observationLevel": 2,
+  "requiredEditables": ["mass"],
+  "lockedEditable": ["gravity", "friction", "drag", "restitution", "charge", "springK", "initialPosition", "initialVelocity"],
+  "requires": 14,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 2.8 }, "metersWide": 13 },
+  "balls": [{ "id": "ball", "position": { "x": 0, "y": 1 }, "radius": 0.3, "mass": 2.5, "restitution": 0 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 3, "y": 0.5 } },
+    { "id": "pool", "type": "fluid", "position": { "x": 0, "y": 3 }, "half": { "x": 2, "y": 3 }, "density": 15, "drag": 2 },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 6 }, "half": { "x": 1.5, "y": 0.6 } }
+  ],
+  "order": 16
+}

@@ -1,0 +1,60 @@
+{
+  "id": 1,
+  "title": "落下",
+  "theme": "落下",
+  "learningGoal": "重力があると物体は落下する。ボールをドラッグしてゴールに落とそう。",
+  "objective": "ボールをゴールへ導こう",
+  "observationLevel": 1,
+  "requiredEditables": ["initialPosition"],
+  "reward": { "observationLevel": 2 },
+  "extraGoals": [
+    { "id": "gentle", "label": "速く落とす", "hint": "0.4s以内にゴールへ", "coins": 5, "condition": { "kind": "durationAtMost", "value": 0.4 } },
+    { "id": "extra", "label": "ゆっくり落とす", "hint": "3.0s以上かけてゴールへ", "coins": 10, "condition": { "kind": "durationAtLeast", "value": 3 } },
+    {
+      "id": "extra2",
+      "label": "ループ",
+      "hint": "左方向に発射してゴール",
+      "coins": 10,
+      "condition": { "kind": "range", "metric": "initVx", "max": -0.01 }
+    }
+  ],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "positionRange": { "min": { "x": -4, "y": 5 }, "max": { "x": 6, "y": 8.5 } },
+  "camera": { "center": { "x": 0, "y": 4.8 }, "metersWide": 20 },
+  "balls": [{ "position": { "x": -3.5, "y": 6.5 }, "radius": 0.3 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": -4.5, "y": -0.25 }, "half": { "x": 1.5, "y": 0.25 } },
+    { "id": "goal", "type": "goal", "position": { "x": -1, "y": 0.75 }, "half": { "x": 2, "y": 0.75 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 6.5, "y": 3 }, "half": { "x": 0.5, "y": 3.5 } },
+    { "id": "wall3", "type": "wall", "position": { "x": 3.5, "y": -0.25 }, "half": { "x": 2.5, "y": 0.25 } },
+    {
+      "id": "arc",
+      "type": "arc",
+      "position": { "x": -5.5, "y": 0 },
+      "radius": 4.5,
+      "startAngle": -4.71238898038469,
+      "endAngle": 0,
+      "concave": true
+    },
+    {
+      "id": "arc2",
+      "type": "arc",
+      "position": { "x": 4, "y": 2 },
+      "radius": 2,
+      "startAngle": -1.5707963267948966,
+      "endAngle": 0,
+      "concave": true,
+      "connect": { "a": { "host": "wall3", "edge": "top" }, "b": { "host": "wall2", "edge": "left" } }
+    },
+    {
+      "id": "arc3",
+      "type": "arc",
+      "position": { "x": -8, "y": 0 },
+      "radius": 9,
+      "startAngle": -5.1487212933832724,
+      "endAngle": 0,
+      "concave": true,
+      "connect": { "b": { "host": "wall3", "edge": "left", "pin": "tl" } }
+    }
+  ]
+}

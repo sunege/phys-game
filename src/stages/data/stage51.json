@@ -1,0 +1,70 @@
+{
+  "id": 51,
+  "title": "天秤",
+  "theme": "天秤",
+  "learningGoal": "右クリックでパラメータを確認、調整できる。",
+  "objective": "重さのバランスを整える",
+  "observationLevel": 4,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 1.3, "y": 4.4 }, "metersWide": 20 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": 0, "y": 3.5 },
+      "radius": 0.5,
+      "lockedEditable": ["initialPosition", "initialVelocity", "restitution"],
+      "mass": 1
+    },
+    {
+      "id": "ball2",
+      "position": { "x": 4, "y": 3.5 },
+      "radius": 0.5,
+      "lockedEditable": ["initialVelocity", "initialPosition", "restitution", "charge"],
+      "mass": 1
+    },
+    {
+      "id": "ball3",
+      "position": { "x": 4, "y": 2.25 },
+      "radius": 0.5,
+      "lockedEditable": ["initialPosition", "initialVelocity", "restitution", "charge"],
+      "mass": 2
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 2, "y": -0.5 }, "half": { "x": 7, "y": 0.5 } },
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 0, "y": 3.25 },
+      "half": { "x": 1, "y": 2.75 },
+      "maxSpeed": 0.1,
+      "maxTime": 1.1,
+      "minTime": 1
+    },
+    { "id": "wall", "type": "wall", "position": { "x": -1.125, "y": 7.475 }, "half": { "x": 0.875, "y": 0.1 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 2, "y": 7.5 }, "half": { "x": 1.75, "y": 0.125 } },
+    { "id": "wall3", "type": "wall", "position": { "x": 5.125, "y": 7.475 }, "half": { "x": 0.875, "y": 0.1 } },
+    { "id": "wall4", "type": "wall", "position": { "x": 2, "y": 9.1 }, "half": { "x": 4, "y": 0.1 } },
+    { "id": "slope", "type": "slope", "a": { "x": 0, "y": 8 }, "b": { "x": 0, "y": 9 } },
+    { "id": "slope2", "type": "slope", "a": { "x": 4, "y": 9 }, "b": { "x": 4, "y": 8 } },
+    { "id": "wall5", "type": "wall", "position": { "x": -1.875, "y": 4.5 }, "half": { "x": 0.125, "y": 4.5 } },
+    { "id": "wall6", "type": "wall", "position": { "x": 5.875, "y": 4.5 }, "half": { "x": 0.125, "y": 4.5 } }
+  ],
+  "order": 6.75,
+  "requires": 32,
+  "constantForces": [],
+  "reward": {},
+  "ropes": [
+    {
+      "id": "rope",
+      "type": "rope",
+      "a": { "body": "ball2" },
+      "b": { "body": "ball" },
+      "length": 13,
+      "pulleys": [{ "x": 4, "y": 8 }, { "x": 0, "y": 8 }]
+    },
+    { "id": "rope2", "type": "rope", "a": { "body": "ball3" }, "b": { "body": "ball2" }, "length": 1.25 }
+  ],
+  "requiredEditables": ["mass"]
+}

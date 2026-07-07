@@ -1,0 +1,31 @@
+{
+  "id": 12,
+  "title": "衝突",
+  "theme": "運動量",
+  "learningGoal": "止まった的球に自分の球を当てると運動量 p=mv が伝わる。系全体の運動量は衝突の前後で保たれる（グラフの系の運動量は連続）。重い球・よく弾む球ほど多くを伝える",
+  "objective": "自分の球（左）を撃ち出して的球を当て、的球をゴールへ運ぼう。初速・質量・反発係数で伝わる勢いが変わる",
+  "observationLevel": 2,
+  "requiredEditables": ["initialVelocity", "restitution"],
+  "lockedEditable": ["gravity", "friction", "drag"],
+  "requires": 11,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0.2 },
+  "camera": { "center": { "x": 0.5, "y": 1.5 }, "metersWide": 16 },
+  "balls": [
+    { "id": "cue", "position": { "x": -4, "y": 0.3 }, "radius": 0.3, "mass": 1, "restitution": 0.5 },
+    { "id": "target", "position": { "x": 0, "y": 0.3 }, "radius": 0.3, "mass": 1, "restitution": 0.5 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 10, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 4, "y": 0.3 }, "half": { "x": 1.2, "y": 0.7 } }
+  ],
+  "extraGoals": [
+    {
+      "id": "soft",
+      "label": "やさしく一撃",
+      "hint": "初速 8 m/s 以下で的球をゴールへ（重い／よく弾む球ほど勢いを伝えやすい）",
+      "coins": 5,
+      "condition": { "kind": "initSpeedAtMost", "value": 8 }
+    }
+  ],
+  "order": 13
+}

@@ -1,0 +1,22 @@
+{
+  "id": 31,
+  "title": "定力てすと",
+  "theme": "",
+  "learningGoal": "",
+  "objective": "ボールをゴールへ導こう",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "positionRange": { "min": { "x": -5, "y": 1 }, "max": { "x": 5, "y": 7 } },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 14 },
+  "balls": [{ "id": "ball", "position": { "x": 0, "y": 5 }, "radius": 0.3 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 0.8 }, "half": { "x": 1, "y": 0.8 } }
+  ],
+  "extraGoals": [],
+  "order": 30,
+  "constantForces": [
+    { "id": "cforce", "type": "constantForce", "body": "ball", "force": { "x": 0.019530619612262337, "y": 2.440724963086064 } }
+  ]
+}

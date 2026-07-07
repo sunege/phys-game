@@ -1,0 +1,44 @@
+{
+  "id": 35,
+  "title": "いっぱい飛ぶ",
+  "theme": "いっぱい飛ぶ",
+  "learningGoal": "よく飛ぶ",
+  "objective": "ゴールは上の方",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "ball2",
+      "position": { "x": 0, "y": 5.64 },
+      "radius": 0.5,
+      "mass": 6,
+      "restitution": 0.9,
+      "lockedEditable": ["initialPosition", "initialVelocity", "restitution", "charge"]
+    },
+    {
+      "id": "ball3",
+      "position": { "x": 0, "y": 3.06 },
+      "radius": 0.8,
+      "mass": 20,
+      "restitution": 0.9,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"]
+    },
+    {
+      "id": "ball4",
+      "position": { "x": 0, "y": 4.5 },
+      "radius": 0.65,
+      "mass": 6,
+      "restitution": 0.9,
+      "lockedEditable": ["initialPosition", "initialVelocity", "restitution", "charge", "mass"]
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 20 }, "half": { "x": 1, "y": 1 } }
+  ],
+  "extraGoals": [],
+  "order": 34,
+  "requiredEditables": ["mass"]
+}

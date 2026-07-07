@@ -1,0 +1,78 @@
+{
+  "id": 47,
+  "title": "ばねの振動",
+  "theme": "バネの振動",
+  "learningGoal": "デバッグ",
+  "objective": "デバッグ",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": false, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 2.2 }, "metersWide": 14 },
+  "balls": [
+    { "id": "ball", "position": { "x": 4, "y": 5 }, "radius": 0.3 },
+    { "id": "ball2", "position": { "x": 4, "y": 4 }, "radius": 0.3, "mass": 2 },
+    { "id": "ball3", "position": { "x": 4, "y": 3 }, "radius": 0.3, "mass": 3 },
+    { "id": "ball4", "position": { "x": 4, "y": 2 }, "radius": 0.3, "mass": 4 },
+    { "id": "ball5", "position": { "x": 4, "y": 1 }, "radius": 0.3, "mass": 5 },
+    { "id": "ball6", "position": { "x": 4, "y": 0 }, "radius": 0.3, "mass": 6 }
+  ],
+  "statics": [],
+  "extraGoals": [],
+  "order": 46,
+  "springs": [
+    {
+      "id": "spring",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 5 } },
+      "b": { "body": "ball" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    },
+    {
+      "id": "spring2",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 0 } },
+      "b": { "body": "ball6" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    },
+    {
+      "id": "spring3",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 1 } },
+      "b": { "body": "ball5" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    },
+    {
+      "id": "spring4",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 2 } },
+      "b": { "body": "ball4" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    },
+    {
+      "id": "spring5",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 3 } },
+      "b": { "body": "ball3" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    },
+    {
+      "id": "spring6",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 4 } },
+      "b": { "body": "ball2" },
+      "k": 4,
+      "restLength": 6,
+      "damping": 0
+    }
+  ]
+}

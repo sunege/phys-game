@@ -1,0 +1,32 @@
+{
+  "id": 20,
+  "title": "滑車",
+  "theme": "固定滑車・アトウッドの装置",
+  "learningGoal": "固定滑車は糸の向きを変えるだけで、両側に同じ大きさの張力がかかる（力の利得はない）。糸でつないだ2つのおもりは、重い方が下がり軽い方が同じだけ上がる。加速度は重さの差で決まる a=(m1−m2)/(m1+m2)·g（差が小さいとゆっくり、大きいと速い）。糸は仕事をしないので全体の力学的エネルギーは保存する",
+  "objective": "おもりの重さだけを調整して、右の荷物が上の速度の帯 4〜7 m/s でゴールを通るように持ち上げる（左を重くするほど速く上がる。重さが同じだと動かず、重すぎると速すぎる）",
+  "observationLevel": 4,
+  "requiredEditables": ["mass"],
+  "lockedEditable": ["gravity", "friction", "drag", "restitution", "charge", "springK", "ropeLength", "electricField", "magneticField", "initialPosition", "initialVelocity"],
+  "requires": 19,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 4 }, "metersWide": 12 },
+  "balls": [
+    { "id": "counter", "position": { "x": -0.4, "y": 5.5 }, "radius": 0.3, "mass": 1, "restitution": 0 },
+    { "id": "load", "position": { "x": 0.4, "y": 2.5 }, "radius": 0.3, "mass": 1, "restitution": 0 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0.4, "y": 6 }, "half": { "x": 0.5, "y": 0.3 }, "minSpeed": 4, "maxSpeed": 7 }
+  ],
+  "ropes": [
+    {
+      "id": "rope",
+      "type": "rope",
+      "a": { "body": "counter" },
+      "b": { "body": "load" },
+      "length": 8.8,
+      "pulleys": [{ "x": -0.4, "y": 8 }, { "x": 0.4, "y": 8 }]
+    }
+  ],
+  "order": 21
+}

@@ -1,0 +1,19 @@
+{
+  "id": 11,
+  "title": "重さと終端速度",
+  "theme": "質量と空気抵抗",
+  "learningGoal": "空気抵抗があると、重いボールほど終端速度が大きい（v=mg/b は質量に比例）。真空の自由落下とは違う",
+  "objective": "質量だけを調整して、落下が速度の帯（3〜5 m/s）でゴールに届くようにする",
+  "observationLevel": 2,
+  "requiredEditables": ["mass"],
+  "lockedEditable": ["gravity", "friction", "drag", "initialVelocity"],
+  "requires": 10,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0, "drag": 4 },
+  "camera": { "center": { "x": 0, "y": 7.5 }, "metersWide": 20 },
+  "balls": [{ "id": "ball", "position": { "x": 0, "y": 16 }, "radius": 0.3, "mass": 1, "restitution": 0 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 6, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 0.6 }, "half": { "x": 2, "y": 0.7 }, "minSpeed": 3, "maxSpeed": 5 }
+  ],
+  "order": 12
+}

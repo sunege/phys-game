@@ -1,0 +1,29 @@
+{
+  "id": 7,
+  "title": "エネルギー",
+  "theme": "エネルギー",
+  "learningGoal": "高さ（位置エネルギー）が落下の速さ（運動エネルギー）に変わる",
+  "objective": "危険を避けて落とし、ゴールに 3〜5 m/s で入れよう",
+  "observationLevel": 5,
+  "requiredEditables": ["gravity"],
+  "requires": 6,
+  "extraGoals": [
+    {
+      "id": "gentle",
+      "label": "低い重力で",
+      "hint": "重力を弱く (G ≤ 0.4) して帯に入れる",
+      "coins": 8,
+      "condition": { "kind": "gravityAtMost", "value": 0.4 }
+    }
+  ],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "positionRange": { "min": { "x": -1, "y": 2 }, "max": { "x": 1, "y": 6 } },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 14 },
+  "balls": [{ "position": { "x": 0, "y": 6 }, "radius": 0.3, "restitution": 0 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "spikeL", "type": "hazard", "position": { "x": -2.6, "y": 1 }, "half": { "x": 0.8, "y": 1 } },
+    { "id": "spikeR", "type": "hazard", "position": { "x": 2.6, "y": 1 }, "half": { "x": 0.8, "y": 1 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 0.6 }, "half": { "x": 1.2, "y": 0.6 }, "minSpeed": 3, "maxSpeed": 5 }
+  ]
+}

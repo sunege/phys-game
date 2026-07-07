@@ -1,0 +1,32 @@
+{
+  "id": 50,
+  "title": "棒の実験",
+  "theme": "棒",
+  "learningGoal": "デバッグ",
+  "objective": "デバッグ",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 8.7, "y": 7.1 }, "metersWide": 35 },
+  "balls": [
+    { "id": "ball", "position": { "x": -3.5, "y": 0.5 }, "radius": 0.5, "restitution": 1 },
+    { "id": "ball2", "position": { "x": -3.5, "y": 7.5 }, "radius": 0.5, "restitution": 1, "velocity": { "x": 0.02, "y": 0 } },
+    { "id": "ball3", "position": { "x": 8.25, "y": 13 }, "radius": 0.3 },
+    { "id": "ball4", "position": { "x": 9.5, "y": 11.5 }, "radius": 0.3 },
+    { "id": "ball5", "position": { "x": 11.75, "y": 12 }, "radius": 0.3 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 9, "y": -0.25 }, "half": { "x": 13.5, "y": 0.25 } },
+    { "id": "wall", "type": "wall", "position": { "x": -4.25, "y": 5 }, "half": { "x": 0.25, "y": 5 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 22.25, "y": 4.75 }, "half": { "x": 0.25, "y": 5.25 } }
+  ],
+  "extraGoals": [],
+  "order": 49,
+  "ropes": [
+    { "id": "rope", "type": "rope", "a": { "body": "ball2" }, "b": { "body": "ball" }, "length": 7, "rigid": true },
+    { "id": "rope2", "type": "rope", "a": { "body": "ball5" }, "b": { "body": "ball3" }, "length": 3.6401, "rigid": true },
+    { "id": "rope3", "type": "rope", "a": { "body": "ball4" }, "b": { "body": "ball5" }, "length": 2.3049, "rigid": true },
+    { "id": "rope4", "type": "rope", "a": { "body": "ball3" }, "b": { "body": "ball4" }, "length": 1.9526, "rigid": true },
+    { "id": "rope5", "type": "rope", "a": { "anchor": { "x": 10, "y": 14 } }, "b": { "body": "ball3" }, "length": 2.0156 }
+  ]
+}

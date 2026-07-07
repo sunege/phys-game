@@ -1,0 +1,19 @@
+{
+  "id": 14,
+  "title": "軌道",
+  "theme": "中心力・万有引力",
+  "learningGoal": "中心力（重力・万有引力）は距離の2乗に反比例する引力 F∝1/r² で、常に中心（星）を向く。まっすぐ撃つと星に落ちるが、接線方向に初速を与えると引力が経路を曲げて周回軌道になる。加速度（向心加速度）は速度と直交して常に中心を指し、運動エネルギーと位置エネルギーの和は一定（星に近いほど速い）",
+  "objective": "星（中心力源）に激突しないよう初速度だけを調整して、おもりを周回させ反対側のゴールへ届かせる",
+  "observationLevel": 3,
+  "requiredEditables": ["initialVelocity"],
+  "lockedEditable": ["gravity", "friction", "drag", "mass", "restitution", "springK", "initialPosition"],
+  "requires": 13,
+  "initialParams": { "gravityG": 1, "gravityEnabled": false, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 0 }, "metersWide": 16 },
+  "balls": [{ "id": "probe", "position": { "x": -5, "y": 0 }, "radius": 0.3, "mass": 1, "restitution": 0 }],
+  "statics": [
+    { "id": "star", "type": "attractor", "position": { "x": 0, "y": 0 }, "gm": 36, "surfaceRadius": 0.7 },
+    { "id": "goal", "type": "goal", "position": { "x": 5, "y": 0 }, "half": { "x": 0.9, "y": 1.4 } }
+  ],
+  "order": 15
+}

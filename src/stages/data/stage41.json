@@ -1,0 +1,58 @@
+{
+  "id": 41,
+  "title": "ばねのつりあい",
+  "theme": "ばねのつりあい",
+  "learningGoal": "バネを調整して物体を静止させる",
+  "objective": "物体を静止させる",
+  "observationLevel": 1,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 9, "y": 5.6 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "poly",
+      "position": { "x": 9, "y": 6 },
+      "shape": [{ "x": -0.5, "y": 0.5 }, { "x": -0.5, "y": -0.5 }, { "x": 0.5, "y": -0.5 }, { "x": 0.5, "y": 0.5 }],
+      "radius": 0.707,
+      "mass": 1
+    }
+  ],
+  "statics": [
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 8.5, "y": 5.5 },
+      "half": { "x": 6.5, "y": 2.5 },
+      "maxSpeed": 0.1,
+      "maxTime": 1.1,
+      "minTime": 1
+    },
+    { "id": "slope", "type": "slope", "a": { "x": 0, "y": 5.5 }, "b": { "x": 17, "y": 5.5 } }
+  ],
+  "extraGoals": [],
+  "order": 7.907407407407407,
+  "requires": 33,
+  "ropes": [],
+  "springs": [
+    {
+      "id": "spring",
+      "type": "spring",
+      "a": { "anchor": { "x": 5, "y": 6 } },
+      "b": { "body": "poly", "at": { "x": -0.5, "y": 0 } },
+      "k": 8,
+      "restLength": 2,
+      "damping": 0,
+      "lockStretch": true
+    },
+    {
+      "id": "spring2",
+      "type": "spring",
+      "a": { "anchor": { "x": 12.5, "y": 6 } },
+      "b": { "body": "poly", "at": { "x": 0.5, "y": 0 } },
+      "k": 4,
+      "restLength": 3,
+      "damping": 0,
+      "lockStretch": true
+    }
+  ],
+  "positionRange": { "min": { "x": 5.5, "y": 6 }, "max": { "x": 12, "y": 6 } }
+}

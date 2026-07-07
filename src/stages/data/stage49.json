@@ -1,0 +1,41 @@
+{
+  "id": 49,
+  "title": "滑車",
+  "theme": "滑車",
+  "learningGoal": "デバッグ",
+  "objective": "デバッグ",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0, "drag": 0.1 },
+  "camera": { "center": { "x": 0, "y": 4 }, "metersWide": 21 },
+  "balls": [
+    { "id": "ball2", "position": { "x": -4.5, "y": 4 }, "radius": 0.3, "mass": 1 },
+    { "id": "ball3", "position": { "x": -1.5, "y": 4 }, "radius": 0.3, "mass": 2 },
+    { "id": "ball4", "position": { "x": 1.5, "y": 4 }, "radius": 0.3, "mass": 3 },
+    { "id": "ball5", "position": { "x": 4.5, "y": 4 }, "radius": 0.3, "mass": 4 }
+  ],
+  "statics": [],
+  "extraGoals": [],
+  "order": 48,
+  "ropes": [
+    {
+      "id": "rope",
+      "type": "rope",
+      "a": { "anchor": { "x": 6, "y": 11 } },
+      "b": { "anchor": { "x": -6, "y": 11 } },
+      "length": 37.54,
+      "pulleys": [
+        { "x": 6, "y": 7 },
+        { "body": "ball5" },
+        { "x": 3, "y": 7 },
+        { "body": "ball4" },
+        { "x": 0, "y": 7 },
+        { "body": "ball3" },
+        { "x": -3, "y": 7 },
+        { "body": "ball2" },
+        { "x": -6, "y": 7 }
+      ]
+    }
+  ],
+  "springs": []
+}

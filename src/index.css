@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-border: hsl(214 32% 91%);
+  --color-input: hsl(214 32% 91%);
+  --color-ring: hsl(222 47% 11%);
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(222 47% 11%);
+  --color-primary-foreground: hsl(210 40% 98%);
+  --color-secondary: hsl(210 40% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted: hsl(210 40% 96%);
+  --color-muted-foreground: hsl(215 16% 47%);
+  --color-accent: hsl(210 40% 96%);
+  --color-accent-foreground: hsl(222 47% 11%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+
+  /* Physics observation overlay palette */
+  --color-vec-velocity: hsl(217 91% 60%);
+  --color-vec-acceleration: hsl(25 95% 53%);
+  /* Free-body diagram: one hue per force kind, plus the resultant. */
+  --color-vec-force: hsl(0 84% 60%); /* gravity */
+  --color-vec-friction: hsl(280 65% 60%);
+  --color-vec-normal: hsl(160 84% 39%);
+  --color-vec-drag: hsl(190 90% 42%);
+  --color-vec-spring: hsl(330 75% 55%);
+  --color-vec-contact: hsl(45 93% 47%);
+  --color-vec-attractor: hsl(243 75% 58%); /* central / attractor force */
+  --color-vec-buoyancy: hsl(199 89% 48%); /* buoyancy (upthrust) */
+  --color-vec-coulomb: hsl(135 65% 38%); /* electrostatic (Coulomb) force */
+  --color-vec-electric: hsl(0 72% 51%); /* uniform electric-field force (q·E) */
+  --color-vec-magnetic: hsl(258 80% 58%); /* Lorentz force (q·v×B) */
+  --color-vec-tension: hsl(25 85% 45%); /* rope tension */
+  --color-vec-constantforce: hsl(312 70% 48%); /* constant-force tether (定力装置) */
+  --color-vec-inertial: hsl(215 20% 50%); /* fictitious (pseudo) force −m·a_frame */
+  --color-vec-net: hsl(222 47% 25%); /* resultant */
+
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Global compact scale: shrink the rem base so all rem-based text and spacing
+   (Tailwind text-*, p-*, gap-*) get proportionally smaller, fitting more into
+   one screen at 100% browser zoom. */
+html {
+  font-size: 13px;
+}
+
+/* Thin, unobtrusive scrollbars for the scrollable strips/panels. */
+* {
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Celebration animations (first-clear notice + extra-goal flash). */
+@keyframes reward-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.reward-fade {
+  animation: reward-fade 0.2s ease-out both;
+}
+
+@keyframes reward-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.reward-pop {
+  animation: reward-pop 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* Upgrade-shop side sheet sliding in from the right edge. */
+@keyframes sheet-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.sheet-in {
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* Upgrade-shop bottom drawer sliding up from its toggle bar. */
+@keyframes drawer-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.drawer-up {
+  animation: drawer-up 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes goal-flash {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  25% {
+    background-color: hsl(45 93% 88%);
+  }
+}
+.goal-flash {
+  animation: goal-flash 1.1s ease-in-out 2;
+}

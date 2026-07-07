@@ -1,0 +1,19 @@
+{
+  "id": 8,
+  "title": "関門",
+  "theme": "ウェイポイント",
+  "learningGoal": "ゴールに着くだけでは足りない。中間ゲートを通る軌道を初速で描く",
+  "objective": "中間ゲート①を通ってからゴールへ。初速で山なりの軌道を作ろう",
+  "observationLevel": 3,
+  "requiredEditables": ["initialVelocity"],
+  "requires": 7,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 2 }, "metersWide": 12 },
+  "balls": [{ "id": "ball", "position": { "x": -2, "y": 0.3 }, "radius": 0.3, "restitution": 0 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 10, "y": 0.5 } },
+    { "id": "gate", "type": "waypoint", "position": { "x": 0, "y": 2.6 }, "half": { "x": 0.7, "y": 1 }, "order": 1 },
+    { "id": "goal", "type": "goal", "position": { "x": 2, "y": 0.7 }, "half": { "x": 1, "y": 0.9 } }
+  ],
+  "order": 9
+}

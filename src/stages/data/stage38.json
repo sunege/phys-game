@@ -1,0 +1,30 @@
+{
+  "id": 38,
+  "title": "斜面のつりあい2️⃣",
+  "theme": "斜面のつりあい2️⃣",
+  "learningGoal": "力を調整してつりあわせる",
+  "objective": "角度30°の斜面で物体を静止させる",
+  "observationLevel": 1,
+  "lockedEditable": ["initialPosition", "initialVelocity"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 3.8 }, "metersWide": 14 },
+  "balls": [{ "id": "ball", "position": { "x": -0.1, "y": 4.18 }, "radius": 0.3, "restitution": 0, "mass": 2 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 0.00559165786423943, "y": 3.814558766829596 },
+      "half": { "x": 5, "y": 3 },
+      "maxTime": 1.1,
+      "minTime": 1,
+      "maxSpeed": 0.1
+    },
+    { "id": "slope", "type": "slope", "a": { "x": 5, "y": 6.7735 }, "b": { "x": -5, "y": 1 } }
+  ],
+  "order": 7.62962962962963,
+  "requires": 36,
+  "constantForces": [
+    { "id": "cforce", "type": "constantForce", "body": "ball", "force": { "x": 4.999999999999999, "y": 0 }, "lockDirection": true }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": 34,
+  "title": "飛び上がる",
+  "theme": "飛び上がる",
+  "learningGoal": "1.0s の瞬間に4.9 m 地点にいるとゴールできる",
+  "objective": "1.0s 4.9 m",
+  "observationLevel": 2,
+  "lockedEditable": ["gravity", "initialPosition"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 3.2 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": 0, "y": 0.5 },
+      "radius": 0.5,
+      "restitution": 0.30000000000000004,
+      "lockedEditable": ["initialPosition", "mass", "restitution"],
+      "velocity": { "x": 0, "y": 0 }
+    },
+    {
+      "id": "poly",
+      "position": { "x": -16, "y": 21 },
+      "shape": [{ "x": -1, "y": 1 }, { "x": -1, "y": -1 }, { "x": 1, "y": -1 }, { "x": 1, "y": 1 }],
+      "radius": 1.414,
+      "mass": 1,
+      "restitution": 1,
+      "velocity": { "x": 0, "y": -17 },
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"]
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": -0.5, "y": -0.5 }, "half": { "x": 4.5, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 7, "y": 2.5 }, "half": { "x": 1, "y": 2.5 }, "targetBalls": ["ball"] },
+    {
+      "id": "arc",
+      "type": "arc",
+      "position": { "x": 0, "y": 0 },
+      "radius": 25,
+      "startAngle": 3.141592653589793,
+      "endAngle": 6.283185307179586,
+      "concave": true
+    },
+    {
+      "id": "arc2",
+      "type": "arc",
+      "position": { "x": 20.5, "y": -4.5 },
+      "radius": 4,
+      "startAngle": 3.3161255787892263,
+      "endAngle": 7.051130178057091,
+      "concave": true
+    }
+  ],
+  "extraGoals": [],
+  "order": 2.5,
+  "requires": 29,
+  "ropes": [{ "id": "rope", "type": "rope", "a": { "anchor": { "x": 0, "y": 21 } }, "b": { "body": "poly" }, "length": 16 }],
+  "velocityLock": "x",
+  "reward": { "coins": 10 }
+}

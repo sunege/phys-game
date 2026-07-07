@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""
+pe ランチャー。`rich` の入った tools/.venv が在ればそちらの python に切り替えて再実行する
+(システム python から呼んでも自動でダッシュボードの rich 描画が使える)。
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _maybe_reexec_into_venv() -> None:
+    venv_dir = os.path.join(HERE, ".venv")
+    venv_py = os.path.join(venv_dir, "bin", "python3")
+    if not os.path.exists(venv_py):
+        return
+    # A venv's python is a symlink to the base interpreter, so comparing
+    # sys.executable's realpath is unreliable. sys.prefix, however, points at the
+    # venv root only when we're actually running inside it.
+    if os.path.realpath(sys.prefix) == os.path.realpath(venv_dir):
+        return
+    os.execv(venv_py, [venv_py, os.path.abspath(__file__), *sys.argv[1:]])
+
+
+_maybe_reexec_into_venv()
+sys.path.insert(0, HERE)
+
+from petools.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

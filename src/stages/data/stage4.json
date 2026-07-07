@@ -1,0 +1,30 @@
+{
+  "id": 4,
+  "title": "滑走",
+  "theme": "滑走",
+  "learningGoal": "摩擦が大きいほど早く止まる。止まる位置を狙って合わせる",
+  "objective": "ゴールの中でピタッと止めよう（通り過ぎは失敗）",
+  "observationLevel": 2,
+  "requiredEditables": ["friction"],
+  "lockedEditable": ["gravity"],
+  "requires": 53,
+  "reward": { "observationLevel": 3 },
+  "extraGoals": [
+    {
+      "id": "slow",
+      "label": "ゆっくり送り込む",
+      "hint": "初速を抑えめ (4 m/s 以下) にしてゴールで停止",
+      "coins": 8,
+      "condition": { "kind": "initSpeedAtMost", "value": 4 }
+    }
+  ],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0.5 },
+  "positionRange": { "min": { "x": -8, "y": 0.3 }, "max": { "x": 0, "y": 4 } },
+  "camera": { "center": { "x": 0, "y": 2 }, "metersWide": 18 },
+  "balls": [{ "position": { "x": -6, "y": 0.3 }, "radius": 0.3, "restitution": 0, "velocity": { "x": 6, "y": 0 } }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 12, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 2, "y": 0.8 }, "half": { "x": 2, "y": 0.8 }, "maxSpeed": 0.4 }
+  ],
+  "order": 8
+}

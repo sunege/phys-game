@@ -1,0 +1,66 @@
+{
+  "id": 40,
+  "title": "高さ",
+  "theme": "高さ",
+  "learningGoal": "落体の高さと時間の関係。ドラッグ、スクロールで移動、拡大縮小。",
+  "objective": "2sぴったりに原点通ればゴール",
+  "observationLevel": 2,
+  "lockedEditable": ["initialVelocity"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "positionRange": { "min": { "x": 0, "y": 2.5 }, "max": { "x": 0, "y": 25 } },
+  "camera": { "center": { "x": 0, "y": 3.5 }, "metersWide": 53 },
+  "balls": [
+    { "id": "ball", "position": { "x": 0, "y": 8.5 }, "radius": 0.9, "restitution": 0, "mass": 1 },
+    {
+      "id": "poly",
+      "position": { "x": -12.25, "y": 0 },
+      "shape": [{ "x": 16.5, "y": 1 }, { "x": 16.5, "y": -1 }, { "x": -16.5, "y": -1 }, { "x": -16.5, "y": 1 }],
+      "radius": 16.53,
+      "mass": 6.48455575311,
+      "hideAnnotations": true
+    },
+    {
+      "id": "poly2",
+      "position": { "x": 23.25, "y": 0 },
+      "shape": [{ "x": -16.5, "y": -1 }, { "x": 16.5, "y": -1 }, { "x": 16.5, "y": 1 }, { "x": -16.5, "y": 1 }],
+      "radius": 16.53,
+      "mass": 6.48455575311,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"],
+      "hideAnnotations": true
+    }
+  ],
+  "statics": [
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": -7 }, "half": { "x": 1, "y": 1 } },
+    { "id": "wall3", "type": "wall", "position": { "x": 0, "y": -9 }, "half": { "x": 10, "y": 1 } },
+    { "id": "slope", "type": "slope", "a": { "x": -40, "y": -1 }, "b": { "x": -5, "y": -1 } },
+    { "id": "slope2", "type": "slope", "a": { "x": 40, "y": -1 }, "b": { "x": 5, "y": -1 } },
+    { "id": "slope3", "type": "slope", "a": { "x": -5, "y": -8 }, "b": { "x": -1, "y": -5 } },
+    { "id": "slope4", "type": "slope", "a": { "x": 1, "y": -5 }, "b": { "x": 5, "y": -8 } },
+    { "id": "wall", "type": "wall", "position": { "x": -11, "y": -5.9921875 }, "half": { "x": 1, "y": 4.0078125 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 11, "y": -6 }, "half": { "x": 1, "y": 4 } }
+  ],
+  "extraGoals": [],
+  "order": 0.5,
+  "requires": 1,
+  "springs": [
+    {
+      "id": "spring",
+      "type": "spring",
+      "a": { "anchor": { "x": 41.25, "y": 0 } },
+      "b": { "body": "poly2", "at": { "x": 16.5, "y": 0 } },
+      "k": 4,
+      "restLength": 7,
+      "damping": 0
+    },
+    {
+      "id": "spring2",
+      "type": "spring",
+      "a": { "anchor": { "x": -41.25, "y": 0 } },
+      "b": { "body": "poly", "at": { "x": -16.5, "y": 0 } },
+      "k": 4,
+      "restLength": 7,
+      "damping": 0
+    }
+  ],
+  "ropes": []
+}

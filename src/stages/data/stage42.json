@@ -1,0 +1,29 @@
+{
+  "id": 42,
+  "title": "水平投射",
+  "theme": "水平投射",
+  "learningGoal": "デバッグ",
+  "objective": "デバッグ",
+  "observationLevel": 1,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 5.2 }, "metersWide": 27.8 },
+  "balls": [
+    { "id": "ball", "position": { "x": 4, "y": 10 }, "radius": 0.3, "velocity": { "x": 4, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball2", "position": { "x": -1, "y": 10 }, "radius": 0.3, "velocity": { "x": -1, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball4", "position": { "x": 0, "y": 10 }, "radius": 0.3, "restitution": 0.5 },
+    { "id": "ball6", "position": { "x": 1, "y": 10 }, "radius": 0.3, "velocity": { "x": 1, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball7", "position": { "x": -4, "y": 10 }, "radius": 0.3, "velocity": { "x": -4, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball8", "position": { "x": 2, "y": 10 }, "radius": 0.3, "velocity": { "x": 2, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball9", "position": { "x": -3, "y": 10 }, "radius": 0.3, "velocity": { "x": -3, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball10", "position": { "x": 3, "y": 10 }, "radius": 0.3, "velocity": { "x": 3, "y": 0 }, "restitution": 0.5 },
+    { "id": "ball11", "position": { "x": -2, "y": 10 }, "radius": 0.3, "velocity": { "x": -2, "y": 0 }, "restitution": 0.5 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 20, "y": 0.5 } },
+    { "id": "wall", "type": "wall", "position": { "x": -14.5, "y": 6 }, "half": { "x": 0.5, "y": 6 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 14.5, "y": 6 }, "half": { "x": 0.5, "y": 6 } }
+  ],
+  "extraGoals": [],
+  "order": 41
+}

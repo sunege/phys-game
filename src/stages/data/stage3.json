@@ -1,0 +1,34 @@
+{
+  "id": 3,
+  "title": "跳び越え",
+  "theme": "跳躍",
+  "learningGoal": "初速の向きと大きさで放物線が決まる。危険を飛び越えて届かせる",
+  "objective": "初速の矢印で危険を飛び越え、ゴールへ着地させよう",
+  "observationLevel": 2,
+  "requiredEditables": ["initialVelocity"],
+  "requires": 29,
+  "reward": { "observationLevel": 3 },
+  "extraGoals": [
+    { "id": "leap", "label": "勢いよく跳ぶ", "hint": "初速 8 m/s で飛び越える", "coins": 8, "condition": { "kind": "initSpeedAtLeast", "value": 8 } },
+    {
+      "id": "extra",
+      "label": "左方向に発射",
+      "hint": "壁にあててみよう",
+      "coins": 10,
+      "condition": { "kind": "range", "metric": "initVx", "max": 0 }
+    }
+  ],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 14 },
+  "balls": [{ "position": { "x": -3, "y": 1.5 }, "radius": 0.3, "restitution": 0.6000000000000001 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "spike", "type": "hazard", "position": { "x": -1, "y": 0.5 }, "half": { "x": 2, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 1.5, "y": 0.5 }, "half": { "x": 0.5, "y": 0.5 } },
+    { "id": "wall", "type": "wall", "position": { "x": 8.5, "y": 3 }, "half": { "x": 0.5, "y": 4 } },
+    { "id": "wall2", "type": "wall", "position": { "x": -8.5, "y": 3 }, "half": { "x": 0.5, "y": 4 } },
+    { "id": "hazard", "type": "hazard", "position": { "x": -1, "y": 1.5 }, "half": { "x": 1, "y": 0.5 } },
+    { "id": "hazard2", "type": "hazard", "position": { "x": -1, "y": 2.25 }, "half": { "x": 0.5, "y": 0.25 } }
+  ],
+  "order": 3
+}

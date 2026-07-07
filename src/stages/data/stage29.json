@@ -1,0 +1,68 @@
+{
+  "id": 29,
+  "title": "等速直線運動",
+  "theme": "等速直線運動",
+  "learningGoal": "初速度を決めて見守る。左下「ものさし」を使うと距離が測定できる。",
+  "objective": "目標の時間に到達させよう",
+  "observationLevel": 2,
+  "lockedEditable": ["initialPosition"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 12.1, "y": 2.3 }, "metersWide": 28 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": 0.5, "y": 0.5 },
+      "radius": 0.5,
+      "lockedEditable": ["initialPosition", "charge"],
+      "restitution": 0.30000000000000004
+    },
+    {
+      "id": "poly",
+      "position": { "x": -2.75, "y": 0.5 },
+      "shape": [{ "x": -0.25, "y": 0.5 }, { "x": -0.25, "y": -0.5 }, { "x": 0.25, "y": -0.5 }, { "x": 0.25, "y": 0.5 }],
+      "radius": 0.559,
+      "mass": 1,
+      "hideAnnotations": true
+    }
+  ],
+  "statics": [
+    { "id": "goal", "type": "goal", "position": { "x": 15.5, "y": 0.5 }, "half": { "x": 0.5, "y": 0.5 }, "maxTime": 3.1, "minTime": 3 },
+    {
+      "id": "arc2",
+      "type": "arc",
+      "position": { "x": 18, "y": 4 },
+      "radius": 4,
+      "startAngle": -1.5707963267948966,
+      "endAngle": 0.5007361409478515,
+      "concave": true,
+      "connect": { "a": { "host": "slope2", "edge": "slope", "pin": "b" } }
+    },
+    { "id": "slope2", "type": "slope", "a": { "x": -6, "y": 0 }, "b": { "x": 18, "y": 0 } },
+    { "id": "wall", "type": "wall", "position": { "x": -6.75, "y": 0.5 }, "half": { "x": 1, "y": 0.5 } }
+  ],
+  "extraGoals": [
+    {
+      "id": "extra",
+      "label": "左向きクリア",
+      "hint": "パラメータ調整が必要",
+      "coins": 10,
+      "condition": { "kind": "range", "metric": "initVx", "max": 0 }
+    }
+  ],
+  "order": 1.5,
+  "requires": 23,
+  "velocityLock": "y",
+  "springs": [
+    {
+      "id": "spring",
+      "type": "spring",
+      "a": { "anchor": { "x": -6, "y": 0.5 } },
+      "b": { "body": "poly", "at": { "x": -0.25, "y": 0 } },
+      "k": 15,
+      "restLength": 3,
+      "damping": 0
+    }
+  ],
+  "reward": {},
+  "requiredEditables": ["initialVelocity"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 21,
+  "title": "動滑車",
+  "theme": "動滑車・力学的利得（仕事の原理）",
+  "learningGoal": "動滑車は荷物といっしょに動く滑車。荷物は糸の2本の strand で支えられるので、引く力は荷物の重さの半分で済む（力学的利得 2:1）。そのかわり荷物は引く側の半分の速さ・半分の距離しか動かない＝得した力のぶん距離で損する（仕事の原理：力×距離は変わらない）。糸は仕事をしないので KE+PE は保存する",
+  "objective": "おもりの重さだけを調整して、動滑車にぶら下げた重い荷物（4kg）を上の速度の帯 2.0〜2.6 m/s でゴールまで持ち上げる（引く側＝右のおもりは荷物の半分（2kg）より重ければ持ち上がる。荷物より軽い約3kgで届く＝これが動滑車の力の得。軽すぎると上がらず、重すぎると速すぎる）",
+  "observationLevel": 4,
+  "requiredEditables": ["mass"],
+  "lockedEditable": ["gravity", "friction", "drag", "restitution", "charge", "springK", "ropeLength", "electricField", "magneticField", "initialPosition", "initialVelocity"],
+  "requires": 20,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 4.5 }, "metersWide": 12 },
+  "balls": [
+    { "id": "load", "position": { "x": 0, "y": 3 }, "radius": 0.3, "mass": 4, "restitution": 0 },
+    { "id": "effort", "position": { "x": 0.7, "y": 7 }, "radius": 0.3, "mass": 1, "restitution": 0 }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 5 }, "half": { "x": 0.3, "y": 0.18 }, "minSpeed": 2, "maxSpeed": 2.6 }
+  ],
+  "ropes": [
+    {
+      "id": "rope",
+      "type": "rope",
+      "a": { "anchor": { "x": -0.7, "y": 9 } },
+      "b": { "body": "effort" },
+      "length": 14.0814,
+      "pulleys": [{ "body": "load" }, { "x": 0.7, "y": 9 }]
+    }
+  ],
+  "order": 22
+}

@@ -1,0 +1,30 @@
+{
+  "id": 5,
+  "title": "加速",
+  "theme": "加速",
+  "learningGoal": "坂では加速し続け、速度はどんどん増える。摩擦で着地速度を抑える",
+  "objective": "坂を下り、ゴールに 3.5 m/s 以下で入れよう",
+  "observationLevel": 3,
+  "requiredEditables": ["friction"],
+  "requires": 4,
+  "reward": { "observationLevel": 4 },
+  "extraGoals": [
+    {
+      "id": "brake",
+      "label": "しっかり効かせる",
+      "hint": "摩擦 0.3 以上でゴールにおさめる",
+      "coins": 6,
+      "condition": { "kind": "frictionAtLeast", "value": 0.3 }
+    }
+  ],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0.1 },
+  "positionRange": { "min": { "x": -4, "y": 0.5 }, "max": { "x": 3, "y": 5 } },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 16 },
+  "balls": [{ "id": "ball", "position": { "x": -3.2911583184929496, "y": 4.940472942637338 }, "radius": 0.3, "restitution": 0 }],
+  "statics": [
+    { "id": "slope", "type": "slope", "a": { "x": -4, "y": 5 }, "b": { "x": 3, "y": 1 } },
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "backstop", "type": "wall", "position": { "x": 8.25, "y": 1 }, "half": { "x": 0.25, "y": 1.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 5, "y": 0.7 }, "half": { "x": 1.2, "y": 0.7 }, "maxSpeed": 3.5 }
+  ]
+}

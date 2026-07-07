@@ -1,0 +1,38 @@
+{
+  "id": 54,
+  "title": "運動方程式",
+  "theme": "運動方程式",
+  "learningGoal": "加速度 5 m/s² くらいでゴールできるはず",
+  "objective": "2〜3 s の間にゴール",
+  "observationLevel": 4,
+  "lockedEditable": ["initialVelocity"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 5.5, "y": 2 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "poly",
+      "position": { "x": 0.5, "y": 0 },
+      "shape": [{ "x": -0.5, "y": 0.5 }, { "x": -0.5, "y": -0.5 }, { "x": 0.5, "y": -0.5 }, { "x": 0.5, "y": 0.5 }],
+      "radius": 0.707,
+      "mass": 4
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 7, "y": -1 }, "half": { "x": 9, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 10.5, "y": 0 }, "half": { "x": 0.5, "y": 0.5 }, "maxTime": 3, "minTime": 2 },
+    { "id": "wall", "type": "wall", "position": { "x": 15.5, "y": 2.5 }, "half": { "x": 0.5, "y": 2.5 } }
+  ],
+  "extraGoals": [
+    {
+      "id": "extra",
+      "label": "軽い物体",
+      "hint": "質量 2 kg 以下でクリア",
+      "coins": 5,
+      "condition": { "kind": "range", "metric": "mass", "max": 2 }
+    }
+  ],
+  "order": 7.953703703703704,
+  "requires": 53,
+  "constantForces": [{ "id": "cforce", "type": "constantForce", "body": "poly", "force": { "x": 10, "y": 0 }, "lockDirection": true }],
+  "requiredEditables": ["mass"]
+}

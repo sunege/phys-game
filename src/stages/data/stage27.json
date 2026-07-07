@@ -1,0 +1,44 @@
+{
+  "id": 27,
+  "title": "３力のつりあい2️⃣",
+  "theme": "３力のつりあい2️⃣",
+  "learningGoal": "左下の「分度器」を使うと角度が測定できる",
+  "objective": "ボールを静止させる",
+  "observationLevel": 4,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 6.1 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": 0, "y": 5 },
+      "radius": 0.3,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"],
+      "mass": 2
+    }
+  ],
+  "statics": [
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 0, "y": 6 },
+      "half": { "x": 11.5, "y": 9.5 },
+      "minTime": 1,
+      "maxSpeed": 0.1,
+      "maxTime": 1.1
+    }
+  ],
+  "order": 7.234396433470508,
+  "requires": 37,
+  "ropes": [{ "id": "rope", "type": "rope", "a": { "anchor": { "x": -4, "y": 7.3094 } }, "b": { "body": "ball" }, "length": 4.6188 }],
+  "springs": [],
+  "constantForces": [
+    {
+      "id": "cforce",
+      "type": "constantForce",
+      "body": "ball",
+      "force": { "x": 3.500000000000001, "y": 6.06217782649107 },
+      "lockDirection": true
+    }
+  ]
+}

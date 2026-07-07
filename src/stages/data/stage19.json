@@ -1,0 +1,19 @@
+{
+  "id": 19,
+  "title": "振り子",
+  "theme": "糸の張力・振り子",
+  "learningGoal": "糸は伸びない拘束で、張力だけを伝える（押せない）。糸でつないだおもりは弧を描いて振れる振り子になり、いちばん下を通る速さは振り下ろす高さで決まる（v=√(2gL)：糸が長いほど落差が大きく速い）。張った糸は仕事をしないので、振り下ろす間は位置エネルギーが運動エネルギーに移るだけで保存される",
+  "objective": "糸の長さだけを調整して、振り子のおもりがいちばん下のゴールを速度の帯 6〜9 m/s で通るようにする（長すぎると下を外れて速すぎ、短すぎると届かない）",
+  "observationLevel": 2,
+  "requiredEditables": ["ropeLength"],
+  "lockedEditable": ["gravity", "friction", "drag", "mass", "restitution", "charge", "springK", "electricField", "magneticField", "initialPosition", "initialVelocity"],
+  "requires": 18,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": -1.5, "y": 3.5 }, "metersWide": 14 },
+  "balls": [{ "id": "bob", "position": { "x": -5, "y": 6 }, "radius": 0.3, "mass": 1, "restitution": 0 }],
+  "statics": [
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 2.5 }, "half": { "x": 0.5, "y": 0.7 }, "minSpeed": 6, "maxSpeed": 9 }
+  ],
+  "ropes": [{ "id": "rope", "type": "rope", "a": { "anchor": { "x": 0, "y": 6 } }, "b": { "body": "bob" }, "length": 5 }],
+  "order": 20
+}

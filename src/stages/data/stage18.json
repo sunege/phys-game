@@ -1,0 +1,28 @@
+{
+  "id": 18,
+  "title": "一様磁場",
+  "theme": "一様磁場・ローレンツ力",
+  "learningGoal": "面に垂直な一様磁場 B の中を動く電荷には、速度に常に垂直なローレンツ力 F=q·v×B がはたらく。垂直なので仕事をせず、速さ（運動エネルギー）は一定のまま経路だけが円弧に曲がる（サイクロトロン運動、半径 r=m·v/|qB|）。B の符号で曲がる向き、強さで半径が決まる",
+  "objective": "磁場 B だけを調整して、上向きに飛ぶ＋電荷のボールを円弧で曲げてゴールへ通す（B=0 だと直進して外れ、符号や強さがずれると半径が合わない）",
+  "observationLevel": 4,
+  "requiredEditables": ["magneticField"],
+  "lockedEditable": ["gravity", "friction", "drag", "mass", "restitution", "charge", "springK", "electricField", "initialPosition", "initialVelocity"],
+  "requires": 17,
+  "initialParams": { "gravityG": 1, "gravityEnabled": false, "friction": 0, "magneticField": 0 },
+  "camera": { "center": { "x": -0.5, "y": 2 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": -4, "y": 0 },
+      "velocity": { "x": 0, "y": 4 },
+      "radius": 0.3,
+      "mass": 1,
+      "restitution": 0,
+      "charge": 1
+    }
+  ],
+  "statics": [
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 4 }, "half": { "x": 1, "y": 1 }, "minSpeed": 3, "maxSpeed": 5 }
+  ],
+  "order": 19
+}

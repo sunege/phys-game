@@ -1,0 +1,40 @@
+{
+  "id": 53,
+  "title": "静止摩擦力",
+  "theme": "静止摩擦力",
+  "learningGoal": "最大摩擦力を超える力で引っ張る",
+  "objective": "ボールをゴールへ",
+  "observationLevel": 4,
+  "lockedEditable": [],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0.8, "staticFriction": 1 },
+  "camera": { "center": { "x": 0, "y": 3 }, "metersWide": 14 },
+  "balls": [
+    {
+      "id": "poly",
+      "position": { "x": -3.5, "y": 0.5 },
+      "shape": [{ "x": -0.5, "y": 0.5 }, { "x": 0.5, "y": 0.5 }, { "x": 0.5, "y": -0.5 }, { "x": -0.5, "y": -0.5 }],
+      "radius": 0.707,
+      "mass": 3,
+      "lockedEditable": ["initialVelocity"]
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 8, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 4.5, "y": 0.5 }, "half": { "x": 0.5, "y": 0.5 } },
+    { "id": "wall", "type": "wall", "position": { "x": 7.5, "y": 2.5 }, "half": { "x": 0.5, "y": 2.5 } }
+  ],
+  "extraGoals": [
+    {
+      "id": "extra",
+      "label": "ゆっくりゴール",
+      "hint": "速さ 3 m/s以下でゴール",
+      "coins": 5,
+      "condition": { "kind": "range", "metric": "goalSpeed", "max": 3 }
+    }
+  ],
+  "order": 7.814814814814815,
+  "requires": 33,
+  "constantForces": [{ "id": "cforce", "type": "constantForce", "body": "poly", "force": { "x": 10, "y": 0 }, "lockDirection": true }],
+  "requiredEditables": ["friction"],
+  "reward": {}
+}

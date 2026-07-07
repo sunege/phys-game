@@ -1,0 +1,19 @@
+{
+  "id": 10,
+  "title": "終端速度",
+  "theme": "空気抵抗",
+  "learningGoal": "空気抵抗 F=-b·v は速いほど強く働く。重力と釣り合うと一定の終端速度 v=mg/b に落ち着く",
+  "objective": "空気抵抗だけを調整して、落下が速度の帯（3〜5 m/s）でゴールに届くようにする",
+  "observationLevel": 2,
+  "requiredEditables": ["drag"],
+  "lockedEditable": ["gravity", "friction", "initialVelocity"],
+  "requires": 9,
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0, "drag": 0 },
+  "camera": { "center": { "x": 0, "y": 7.5 }, "metersWide": 20 },
+  "balls": [{ "id": "ball", "position": { "x": 0, "y": 16 }, "radius": 0.3, "restitution": 0 }],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 0, "y": -0.5 }, "half": { "x": 6, "y": 0.5 } },
+    { "id": "goal", "type": "goal", "position": { "x": 0, "y": 0.6 }, "half": { "x": 2, "y": 0.7 }, "minSpeed": 3, "maxSpeed": 5 }
+  ],
+  "order": 11
+}

@@ -1,0 +1,30 @@
+{
+  "id": 25,
+  "title": "ボールをぶつける1️⃣",
+  "theme": "ボールをぶつける1️⃣",
+  "learningGoal": "初速度を調整してぶつける",
+  "objective": "ぶつけてゴールへ",
+  "observationLevel": 2,
+  "lockedEditable": ["initialPosition"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 0, "y": 5 }, "metersWide": 20 },
+  "balls": [
+    { "id": "ball", "position": { "x": -3, "y": 7 }, "radius": 0.3, "lockedEditable": ["initialPosition"] },
+    {
+      "id": "ball2",
+      "position": { "x": 3, "y": 7 },
+      "radius": 0.3,
+      "lockedEditable": ["initialPosition", "initialVelocity", "mass", "restitution", "charge"]
+    }
+  ],
+  "statics": [
+    { "id": "floor", "type": "wall", "position": { "x": 2, "y": -16.75 }, "half": { "x": 18, "y": 0.25 } },
+    { "id": "goal", "type": "goal", "position": { "x": 4.5, "y": -3 }, "half": { "x": 0.5, "y": 10 }, "targetBalls": ["ball2"] },
+    { "id": "wall", "type": "wall", "position": { "x": -16.25, "y": -12 }, "half": { "x": 0.25, "y": 5 } },
+    { "id": "wall2", "type": "wall", "position": { "x": 20.25, "y": -12 }, "half": { "x": 0.25, "y": 5 } }
+  ],
+  "extraGoals": [],
+  "requires": 3,
+  "reward": { "coins": 10 },
+  "order": 4.925925925925926
+}

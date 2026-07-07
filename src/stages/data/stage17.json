@@ -1,0 +1,26 @@
+{
+  "id": 17,
+  "title": "一様電場",
+  "theme": "一様電場・F=qE",
+  "learningGoal": "空間に一様な電場 E をかけると、電荷には向きも強さも一定の力 F=qE がはたらく（重力を任意の向きに向けられる版）。静止した荷電ボールは E の向きへ一直線に加速し、加速度は a=qE/m。電場が強いほど速く、向きを変えれば力の向きも変わる（U=−qE·r で KE+PE は保存）",
+  "objective": "電場 E の向きと強さだけを調整して、静止した＋電荷のボールを対角のゴールへ十分な速さで届ける（向きがずれると外れ、弱すぎると速度が足りない）",
+  "observationLevel": 4,
+  "requiredEditables": ["electricField"],
+  "lockedEditable": ["gravity", "friction", "drag", "mass", "restitution", "charge", "springK", "magneticField", "initialPosition", "initialVelocity"],
+  "requires": 16,
+  "initialParams": { "gravityG": 1, "gravityEnabled": false, "friction": 0, "electricField": { "x": 0, "y": 0 } },
+  "camera": { "center": { "x": 0.5, "y": 0.5 }, "metersWide": 19 },
+  "balls": [
+    {
+      "id": "ball",
+      "position": { "x": -5, "y": -5 },
+      "velocity": { "x": 0, "y": 0 },
+      "radius": 0.3,
+      "mass": 1,
+      "restitution": 0,
+      "charge": 1
+    }
+  ],
+  "statics": [{ "id": "goal", "type": "goal", "position": { "x": 5, "y": 5 }, "half": { "x": 1.2, "y": 1.2 }, "minSpeed": 5 }],
+  "order": 18
+}

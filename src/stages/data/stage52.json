@@ -1,0 +1,42 @@
+{
+  "id": 52,
+  "title": "斜面のつりあい3️⃣",
+  "theme": "斜面のつりあい3️⃣",
+  "learningGoal": "質量を調整してつりあわせる",
+  "objective": "角度30°の直角斜面で物体を静止させる",
+  "observationLevel": 1,
+  "lockedEditable": ["initialPosition", "initialVelocity"],
+  "initialParams": { "gravityG": 1, "gravityEnabled": true, "friction": 0 },
+  "camera": { "center": { "x": 8.5, "y": 4.1 }, "metersWide": 15 },
+  "balls": [
+    { "id": "ball", "position": { "x": 5, "y": 3.25 }, "radius": 0.3, "restitution": 0, "mass": 1 },
+    { "id": "ball2", "position": { "x": 13.5, "y": 3.25 }, "radius": 0.3, "mass": 1, "restitution": 0 }
+  ],
+  "statics": [
+    { "id": "slope", "type": "slope", "a": { "x": 15, "y": 0 }, "b": { "x": 0, "y": 0 } },
+    { "id": "slope2", "type": "slope", "a": { "x": 11.25, "y": 6.495 }, "b": { "x": 15, "y": 0 } },
+    { "id": "slope3", "type": "slope", "a": { "x": 11.25, "y": 6.495 }, "b": { "x": 0, "y": 0 } },
+    {
+      "id": "goal",
+      "type": "goal",
+      "position": { "x": 8, "y": 4 },
+      "half": { "x": 8, "y": 4 },
+      "maxSpeed": 0.1,
+      "maxTime": 1.1,
+      "minTime": 1
+    }
+  ],
+  "order": 7.722222222222222,
+  "requires": 38,
+  "constantForces": [],
+  "ropes": [
+    {
+      "id": "rope",
+      "type": "rope",
+      "a": { "body": "ball2" },
+      "b": { "body": "ball" },
+      "length": 11.4458,
+      "pulleys": [{ "x": 11.25, "y": 6.841 }]
+    }
+  ]
+}
